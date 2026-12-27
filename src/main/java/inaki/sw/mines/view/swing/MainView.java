@@ -110,7 +110,6 @@ public class MainView extends JFrame implements IMainView {
         });
         jpmClue.add(jmiClue3);
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("I-SW Mines");
         setIconImage(new javax.swing.ImageIcon(getClass().getResource("/inaki/sw/mines/icon/isw-mines-96.png")).getImage());
         addWindowFocusListener(new java.awt.event.WindowFocusListener() {
@@ -393,7 +392,6 @@ public class MainView extends JFrame implements IMainView {
             }
         }
         //</editor-fold>
-        this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.setLocationRelativeTo(null);
         updateChronometer(0, 0);
         this.primaryClikNumber = 0;
