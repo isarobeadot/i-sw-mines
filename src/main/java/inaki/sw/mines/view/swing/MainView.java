@@ -624,15 +624,7 @@ public class MainView extends JFrame implements IMainView {
                 case Board.BOARD_MINE -> {
                     for (int i = 0; i < board.getHeight(); i++) {
                         for (int j = 0; j < board.getWidth(); j++) {
-                            if (board.getValue(i, j) == Board.BOARD_MINE) {
-                                jbBoardButtons[i][j].setText(":(");
-                                jbBoardButtons[i][j].setForeground(Color.black);
-                            }
-                            if (jbBoardButtons[i][j].getText().equals(MV_FLAG_TXT)) {
-                                jbBoardButtons[i][j].setText("X");
-                                jbBoardButtons[i][j].setForeground(Board.colorByValue(Board.BOARD_WARNING));
-                            }
-                            jbBoardButtons[i][j].setEnabled(false);
+                            revealOnLoss(jbBoardButtons[i][j], board.getValue(i, j));
                         }
                     }
                     jbClue.setEnabled(false);
@@ -662,6 +654,19 @@ public class MainView extends JFrame implements IMainView {
                     jbBoardButtons[_m][_n].setText(board.getValue(_m, _n) + "");
             }
         }
+    }
+
+    static void revealOnLoss(final JButton cell, final int value) {
+        final boolean mine = value == Board.BOARD_MINE;
+        final boolean flagged = MV_FLAG_TXT.equals(cell.getText());
+        if (mine && !flagged) {
+            cell.setText(":(");
+            cell.setForeground(Color.black);
+        } else if (!mine && flagged) {
+            cell.setText("X");
+            cell.setForeground(Board.colorByValue(Board.BOARD_WARNING));
+        }
+        cell.setEnabled(false);
     }
 
     private void mark(final int _m, final int _n) {
