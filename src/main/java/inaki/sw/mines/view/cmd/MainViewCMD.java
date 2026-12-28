@@ -37,8 +37,15 @@ import java.util.logging.Logger;
  */
 public class MainViewCMD implements IMainView {
 
-    private enum BoardCellStatus {
-        DISCOVERED, FLAG, FLAG_FAILED, HIDDEN
+    enum BoardCellStatus {
+        DISCOVERED, FLAG, FLAG_FAILED, HIDDEN;
+
+        BoardCellStatus revealOnLoss(int value) {
+            if (this == FLAG) {
+                return value == Board.BOARD_MINE ? FLAG : FLAG_FAILED;
+            }
+            return DISCOVERED;
+        }
     }
 
     private enum GameStatus {
@@ -473,11 +480,7 @@ public class MainViewCMD implements IMainView {
                 case Board.BOARD_MINE -> {
                     for (int i = 0; i < board.getHeight(); i++) {
                         for (int j = 0; j < board.getWidth(); j++) {
-                            if (board.getValue(i, j) != Board.BOARD_MINE && boardCells[i][j].equals(BoardCellStatus.FLAG)) {
-                                boardCells[i][j] = BoardCellStatus.FLAG_FAILED;
-                            } else {
-                                boardCells[i][j] = BoardCellStatus.DISCOVERED;
-                            }
+                            boardCells[i][j] = boardCells[i][j].revealOnLoss(board.getValue(i, j));
                         }
                     }
                     gameStatus = GameStatus.LOST;
