@@ -21,6 +21,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import static java.lang.Math.max;
 import static java.lang.Math.min;
+import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -46,6 +47,8 @@ public class MainViewCMD implements IMainView {
     }
 
     private final BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
+
+    private final String flagSymbol = flagSymbol(System.out.charset());
 
     private Controller c;
     private Board board;
@@ -334,6 +337,10 @@ public class MainViewCMD implements IMainView {
         }
     }
 
+    static String flagSymbol(Charset charset) {
+        return charset.newEncoder().canEncode('\u2691') ? "\u2691" : "F";
+    }
+
     private String valueByNumber(BoardCellStatus status, int value) {
         switch (status) {
             case DISCOVERED:
@@ -363,7 +370,7 @@ public class MainViewCMD implements IMainView {
                 };
 
             case FLAG:
-                return "F";
+                return flagSymbol;
             case FLAG_FAILED:
                 return Ansi.BOLD + Ansi.FG_YELLOW + "X" + Ansi.RESET;
             case HIDDEN:
